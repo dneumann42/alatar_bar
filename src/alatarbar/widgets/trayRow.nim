@@ -54,5 +54,10 @@ widget TrayRow(s: AppState) -> WidgetNode {.category = "bar", Region.}:
       for it in items:
         kids.add TraySlot(widgetId("bar/tray/" &
           trayIconsMod.itemKey(it)), s, it)
-      Row(kids, id = widgetId("bar/tray"), gap = 2'px,
-          align = AlignCenter)
+      # anonymous row (no id): an id would wrap the row in a cached
+      # NoDeps region whose placeholder width goes stale when tray
+      # items arrive after first paint (slots then paint under the
+      # following siblings). Explicit size: 28px cells, 2px gaps.
+      let tw = float32(items.len * 28 + (items.len - 1) * 2)
+      Row(kids, gap = 2'px, align = AlignCenter, width = px(tw),
+          height = px(28))

@@ -59,6 +59,20 @@ widget LauncherButton(s: AppState, btn: buttons.BarButton,
     s.activateButtonAt(btn, x, w)
   node
 
+proc sideButtonWidth(s: AppState; side: string): float32 =
+  ## Definite width of one side's button row (28px cells, 32px for
+  ## raw-glyph text buttons, 2px gaps). The row is anonymous with
+  ## this explicit width so its size re-measures when buttons.toml
+  ## gains/loses buttons (an id would cache a stale placeholder).
+  var first = true
+  for btn in s.btnCfg.items:
+    if btn.side != side: continue
+    if not first: result += 2
+    first = false
+    result += (if btn.icon.len > 0 or
+                  buttons.faGlyphIcon(btn.glyph).found: 28'f32
+               else: 32'f32)
+
 widget LeftButtons(s: AppState) -> WidgetNode {.category = "bar", Region.}:
   watches s.btnVer
   var kids: seq[WidgetNode]
@@ -67,8 +81,8 @@ widget LeftButtons(s: AppState) -> WidgetNode {.category = "bar", Region.}:
   if kids.len == 0:
     WidgetNode()
   else:
-    Row(kids, id = widgetId("bar/lbtns"), gap = 2'px,
-        align = AlignCenter)
+    Row(kids, gap = 2'px, align = AlignCenter,
+        width = px(sideButtonWidth(s, "left")), height = px(28))
 
 widget RightButtons(s: AppState) -> WidgetNode {.category = "bar", Region.}:
   watches s.btnVer
@@ -78,5 +92,5 @@ widget RightButtons(s: AppState) -> WidgetNode {.category = "bar", Region.}:
   if kids.len == 0:
     WidgetNode()
   else:
-    Row(kids, id = widgetId("bar/rbtns"), gap = 2'px,
-        align = AlignCenter)
+    Row(kids, gap = 2'px, align = AlignCenter,
+        width = px(sideButtonWidth(s, "right")), height = px(28))

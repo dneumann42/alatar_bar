@@ -87,7 +87,12 @@ widget BarApp(s: AppState) -> WidgetNode {.category = "bar", Region.}:
   kids.add ColorToggle(s)
   # no explicit height: Row height is content-box, padding adds
   # outside it (28 content + 4+4 padding = barH exactly)
-  Row(kids, id = widgetId("bar/root"), gap = 6'px,
+  # anonymous row (no id): an id would put a cached NoDeps region
+  # between BarApp and its children, breaking the runtime's
+  # placeholder patch chain — a child region that grows (tray
+  # items arriving, workspaces appearing) would never reallocate
+  # its following siblings and would paint underneath them
+  Row(kids, gap = 6'px,
       align = AlignCenter,
       padding = Insets(left: 6'px, right: 6'px, top: 4'px,
                        bottom: 4'px))

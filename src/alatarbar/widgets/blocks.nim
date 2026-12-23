@@ -21,8 +21,15 @@ proc blockShell(id: WidgetId; glyph: IconGlyph; glyphMuted: bool;
   for i, part in parts:
     kids.add textRun(childId($id, "run" & $i), part.text, part.role,
                      part.bold)
-  Row(kids, id = widgetId($id & "/row"), gap = 6'px,
-      align = AlignCenter, height = px(24))
+  # anonymous row (no id) + explicit width: an id would wrap the
+  # row in a cached NoDeps region whose placeholder width goes
+  # stale when a label changes length (text then paints under the
+  # next block). Width: icon 16 + per part (run box + gap).
+  var w = 16'f32
+  for part in parts:
+    w += textWidth(part.text, statusTextSize) + 2 + 6
+  Row(kids, gap = 6'px, align = AlignCenter, width = px(w),
+      height = px(24))
 
 proc blockInput(id: WidgetId; kind: collectors.BlockKind) =
   ## One-frame input edges while hovered (old swaybar numbering:

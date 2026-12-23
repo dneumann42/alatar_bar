@@ -51,7 +51,10 @@ widget WorkspacePills(s: AppState) -> WidgetNode {.category = "bar", Region.}:
     kids.add ModePill(s.ipc.modeName)
   # wheel over pills cycles workspaces (wrap)
   let wheelY = input.wheel().y
-  if wheelY != 0 and shown.len > 1 and hovered(widgetId("bar/pills")):
+  var pillsHot = false
+  for w in shown:
+    if hovered(widgetId("bar/ws." & w.name)): pillsHot = true
+  if wheelY != 0 and shown.len > 1 and pillsHot:
     var idx = -1
     for i, w in shown:
       if w.focused: idx = i
@@ -60,7 +63,10 @@ widget WorkspacePills(s: AppState) -> WidgetNode {.category = "bar", Region.}:
       if idx < 0: (if dir > 0: 0 else: shown.len - 1)
       else: (idx + dir + shown.len) mod shown.len
     s.ipc.runCommand("workspace \"" & shown[next].name & "\"")
-  # explicit width: region placeholders report no preferred width
-  # to the parent solver, which then overlaps following siblings
-  Row(kids, id = widgetId("bar/pills"), gap = 4'px,
+  # anonymous row (no id) + explicit width: an id would wrap the
+  # row in a cached NoDeps region whose placeholder width goes
+  # stale when workspaces appear after first paint (the new pill
+  # then paints under following siblings). Width is a definite
+  # placeholder size for the parent solver.
+  Row(kids, gap = 4'px,
       align = AlignCenter, width = px(max(0'f32, totalW - 4)))
