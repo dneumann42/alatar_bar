@@ -222,7 +222,9 @@ proc ensureItem*(ti: TrayIcons; artist: Artist2D; it: TrayItem) =
   if ti.icons.hasKey(key) and ti.icons[key].sig == sig: return
   if ti.inflight.getOrDefault(key) == sig: return
   ti.dropEntry(key, artist)
-  ti.inflight[key] = sig
+  # NOTE: do not set inflight[key] here — startJob owns it and
+  # early-returns when inflight[key] already equals sig, which
+  # wedged every file-based tray icon at the letter fallback
   if it.pixmaps.len > 0:
     let p = it.pixmaps[^1]
     let tex = argbToTexture(artist, p.argb, p.width, p.height)
