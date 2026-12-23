@@ -23,6 +23,9 @@ type
     trayHost*: bool
     att*: AttachInfo
     menuService*, menuPath*, menuUnique*: string
+    menuInset*: int32        ## tray-menu: slot right-edge distance from
+    hasMenuInset*: bool      ## the right edge (-1/unknown = old formula)
+    trayOutW*: int32
     rest*: seq[string]
 
   AppState* = ref object
@@ -77,6 +80,7 @@ type
     pendingTrayKey*: string
     pendingTrayOpen*: bool
     trayClickKey*: string
+    trayRightKey*: string
     # tray menu child
     trayVer*: Watched[int]
     entries*: seq[trayMenuMod.MenuEntry]
@@ -119,6 +123,13 @@ proc parseCli*(args: seq[string]): CliConfig =
         result.output = args[i + 1]; inc i
     of "--tray":
       result.trayHost = true
+    of "--inset":
+      if i + 1 < args.len:
+        result.menuInset = (try: args[i + 1].parseInt.int32 except ValueError: -1)
+        result.hasMenuInset = result.menuInset >= 0
+    of "--outw":
+      if i + 1 < args.len:
+        result.trayOutW = (try: args[i + 1].parseInt.int32 except ValueError: 0)
     of "settings":
       if not modeSeen: result.mode = modeSettings; modeSeen = true
     of "menu":

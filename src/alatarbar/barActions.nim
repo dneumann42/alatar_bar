@@ -61,12 +61,25 @@ proc activateButtonAt*(s: AppState; btn: buttons.BarButton;
   elif btn.command.len > 0:
     s.spawnSh(btn.command)
 
+proc itemInset(s: AppState; item: sni.TrayItem): tuple[inset, outW: int32] =
+  ## Distance from the output's right edge to this slot's right
+  ## edge (for anchoring the tray-menu under the clicked applet).
+  result = (-1'i32, 0'i32)
+  if s.uiPtr == nil: return
+  let b = s.uiPtr.gui.widgetBounds(
+    widgetId("bar/tray/" & trayIconsMod.itemKey(item)))
+  if b.isNone: return
+  let vw = s.uiPtr.gui.runtime.layout.viewport.w
+  result = (int32(vw - (b.get.x + b.get.w)), int32(vw))
+
 proc openTrayMenu*(s: AppState; item: sni.TrayItem) =
   s.closeChild()
   s.openItemKey = item.itemKey
   var args = @[getAppFilename(), "tray-menu", item.service, item.menu]
   if item.uniqueName.len > 0: args.add item.uniqueName
   if s.cfg.output.len > 0: args.add @["--out", s.cfg.output]
+  let (inset, outW) = s.itemInset(item)
+  if inset >= 0: args.add @["--inset", $inset, "--outw", $outW]
   try:
     s.child = startProcess(args[0], args = args[1 .. ^1],
                            options = {poUsePath})
@@ -99,6 +112,26 @@ proc activateOrMenu*(s: AppState; item: sni.TrayItem) =
     else:
       s.pendingTrayKey = trayIconsMod.itemKey(want)
       s.pendingTrayOpen = false
+  s.bus.request(m, done)
+
+proc contextOrMenu*(s: AppState; item: sni.TrayItem) =
+  ## Right click (other hosts): show the item's dbusmenu; items
+  ## without a menu path get the SNI ContextMenu call instead.
+  if s.openItemKey == item.itemKey:
+    s.closeChild()
+    return
+  if item.menu.len > 0:
+    s.openTrayMenu(item)
+    return
+  if s.bus == nil: return
+  var m = dbusd.methodCall(item.service, item.path,
+                           "org.kde.StatusNotifierItem", "ContextMenu")
+  var bb = initBodyBuilder()
+  bb.add 0'i32
+  bb.add 0'i32
+  m.setBody(bb)
+  proc done(bus: dbusd.Bus; reply: Message) {.closure, gcsafe.} =
+    discard
   s.bus.request(m, done)
 
 proc toggleColorMode*(s: AppState) =

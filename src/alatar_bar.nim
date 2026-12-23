@@ -144,6 +144,14 @@ proc tickBar(s: AppState; ui: var WidgetUi; artist: Artist2D) =
         if trayIconsMod.itemKey(it) == key:
           s.activateOrMenu(it)
           break
+  if s.trayRightKey.len > 0:
+    let key = s.trayRightKey
+    s.trayRightKey = ""
+    if s.host != nil:
+      for it in s.host.snapshot:
+        if trayIconsMod.itemKey(it) == key:
+          s.contextOrMenu(it)
+          break
   if s.pendingTrayKey.len > 0:
     let key = s.pendingTrayKey
     let openIt = s.pendingTrayOpen
@@ -356,11 +364,17 @@ when isMainModule:
   of modeTrayMenu:
     title = "tray-menu"
     let rightW = buttons.readButtonsConfig().rightWidth
+    var marginEnd = int32(rightW) + 72
+    if cfg.hasMenuInset:
+      ## anchor the menu's right edge under the clicked tray slot
+      let outW = max(cfg.trayOutW, int32(menuView.menuW))
+      marginEnd = clamp(cfg.menuInset, 0'i32,
+                        max(0'i32, outW - int32(menuView.menuW)))
     layer = LayerConfig(enabled: true, edge: edgeTop,
                         level: layerOverlay, thickness: 60,
                         length: menuView.menuW.int32, exclusive: 0,
                         anchorEnd: true,
-                        marginEnd: int32(rightW) + 72,
+                        marginEnd: marginEnd,
                         keyboard: keyboardExclusive,
                         namespace: "alatar-bar-tray-menu",
                         output: cfg.output, transparent: false)

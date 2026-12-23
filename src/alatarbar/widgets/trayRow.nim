@@ -21,6 +21,10 @@ widget TraySlot(s: AppState, item: sni.TrayItem) -> WidgetNode
   let cell = 28'f32
   if activated(id):
     s.trayClickKey = key
+  elif hot and input.pressedButton() == pbRight:
+    # activated() is left-only; right click opens the item's menu
+    # (other hosts: left = activate, right = context menu)
+    s.trayRightKey = key
   box(id, id = id, width = px(cell), height = px(cell), shrink = 0):
     if active: fill(theme.accent, 6)
     elif hot: fill(theme.field, 6)
