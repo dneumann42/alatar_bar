@@ -37,8 +37,8 @@ proc blockInput(id: WidgetId; kind: collectors.BlockKind) =
   if not hovered(id): return
   let wheelY = input.wheel().y
   let btn =
-    if input.pressedButton() == pbLeft: 1
-    elif input.pressedButton() == pbRight: 3
+    if input.pressedButton() == PointerButton.Left: 1
+    elif input.pressedButton() == PointerButton.Right: 3
     elif wheelY > 0: 4
     elif wheelY < 0: 5
     else: 0
@@ -64,7 +64,7 @@ widget MediaBlock(s: AppState) -> WidgetNode {.category = "bar", Region.}:
       WidgetNode()
     else:
       let node = blockShell(widgetId("bar/block-media"),
-        (if playing: iconPlay else: iconPause), not playing, @[
+        (if playing: IconPlay else: IconPause), not playing, @[
           TextPart(text: util.truncateRunes(label, 40),
                    role: (if playing: crText else: crMuted))])
       blockInput(widgetId("bar/block-media"), bkMedia)
@@ -72,7 +72,7 @@ widget MediaBlock(s: AppState) -> WidgetNode {.category = "bar", Region.}:
 
 widget CpuBlock(s: AppState) -> WidgetNode {.category = "bar", Region.}:
   island(widgetId("bar/block-cpu"), every(initDuration(seconds = 1))):
-    let node = blockShell(widgetId("bar/block-cpu"), iconCpu, false, @[
+    let node = blockShell(widgetId("bar/block-cpu"), IconCpu, false, @[
       TextPart(text: $collectors.cpuPct() & "%", role: crText)])
     blockInput(widgetId("bar/block-cpu"), bkCpu)
     node
@@ -84,7 +84,7 @@ widget TempBlock(s: AppState) -> WidgetNode {.category = "bar", Region.}:
       WidgetNode()
     else:
       let node = blockShell(widgetId("bar/block-temp"),
-        iconThermometer, false, @[
+        IconThermometer, false, @[
           TextPart(text: t & "°",
                    role: (if t.parseInt >= 75: crDanger else: crText))])
       blockInput(widgetId("bar/block-temp"), bkTemp)
@@ -96,7 +96,7 @@ widget GpuBlock(s: AppState) -> WidgetNode {.category = "bar", Region.}:
     if gtemp.len == 0:
       WidgetNode()
     else:
-      let node = blockShell(widgetId("bar/block-gpu"), iconFlame, false, @[
+      let node = blockShell(widgetId("bar/block-gpu"), IconFlame, false, @[
         TextPart(text: gtemp & "°",
                  role: (if gtemp.parseInt >= 80: crDanger else: crText)),
         TextPart(text: gutil & "%", role: crMuted)])
@@ -110,7 +110,7 @@ widget MemoryBlock(s: AppState) -> WidgetNode {.category = "bar", Region.}:
       WidgetNode()
     else:
       let node = blockShell(widgetId("bar/block-memory"),
-        iconMemoryStick, false, @[
+        IconMemoryStick, false, @[
           TextPart(text: formatFloat(used, ffDecimal, 1) & "G",
                    role: crText),
           TextPart(text: "/" & $int(round(total)) & "G", role: crMuted)])
@@ -122,14 +122,14 @@ widget NetworkBlock(s: AppState) -> WidgetNode {.category = "bar", Region.}:
     let (kind, netLabel) = collectors.netState()
     let node = case kind
       of "wired":
-        blockShell(widgetId("bar/block-network"), iconCable, true, @[
+        blockShell(widgetId("bar/block-network"), IconCable, true, @[
           TextPart(text: netLabel, role: crMuted)])
       of "wifi":
-        blockShell(widgetId("bar/block-network"), iconWifi, true, @[
+        blockShell(widgetId("bar/block-network"), IconWifi, true, @[
           TextPart(text: util.truncateRunes(netLabel, 12),
                    role: crMuted)])
       else:
-        blockShell(widgetId("bar/block-network"), iconWifiOff, true, @[
+        blockShell(widgetId("bar/block-network"), IconWifiOff, true, @[
           TextPart(text: "offline", role: crDanger)])
     blockInput(widgetId("bar/block-network"), bkNetwork)
     node
@@ -139,13 +139,13 @@ widget VolumeBlock(s: AppState) -> WidgetNode {.category = "bar", Region.}:
     let (muted, pct) = collectors.volState()
     let (glyph, glyphMuted, parts) =
       if muted:
-        (iconVolumeX, true, @[
+        (IconVolumeX, true, @[
           TextPart(text: "MUTE", role: crDanger)])
       elif pct.len == 0:
-        (iconVolumeX, true, @[
+        (IconVolumeX, true, @[
           TextPart(text: "--", role: crMuted)])
       else:
-        ((if pct.parseInt < 40: iconVolume1 else: iconVolume2), false, @[
+        ((if pct.parseInt < 40: IconVolume1 else: IconVolume2), false, @[
           TextPart(text: pct & "%", role: crText)])
     let node = blockShell(widgetId("bar/block-volume"), glyph,
                           glyphMuted, parts)
@@ -154,13 +154,13 @@ widget VolumeBlock(s: AppState) -> WidgetNode {.category = "bar", Region.}:
 
 proc weatherIcon(kind: collectors.WeatherKind): IconGlyph =
   case kind
-  of wxSun: iconSun
-  of wxPartly: iconCloudSun
-  of wxCloud: iconCloud
-  of wxRain: iconCloudRain
-  of wxSnow: iconSnowflake
-  of wxStorm: iconCloudLightning
-  of wxFog: iconCloudFog
+  of wxSun: IconSun
+  of wxPartly: IconCloudSun
+  of wxCloud: IconCloud
+  of wxRain: IconCloudRain
+  of wxSnow: IconSnowflake
+  of wxStorm: IconCloudLightning
+  of wxFog: IconCloudFog
 
 widget WeatherBlock(s: AppState) -> WidgetNode {.category = "bar", Region.}:
   watches s.wxVer
@@ -177,7 +177,7 @@ widget WeatherBlock(s: AppState) -> WidgetNode {.category = "bar", Region.}:
 widget DateBlock(s: AppState) -> WidgetNode {.category = "bar", Region.}:
   island(widgetId("bar/block-date"),
          every(initDuration(seconds = 60), wall = true)):
-    let node = blockShell(widgetId("bar/block-date"), iconCalendar, true, @[
+    let node = blockShell(widgetId("bar/block-date"), IconCalendar, true, @[
       TextPart(text: getTime().format("ddd MMM dd"), role: crMuted)])
     blockInput(widgetId("bar/block-date"), bkDate)
     node
@@ -187,7 +187,7 @@ widget ClockBlock(s: AppState) -> WidgetNode {.category = "bar", Region.}:
          every(initDuration(seconds = 1), wall = true)):
     var timeStr = getTime().format("hh:mm tt")
     if timeStr.startsWith("0"): timeStr = timeStr[1 .. ^1]
-    let node = blockShell(widgetId("bar/block-clock"), iconClock, false, @[
+    let node = blockShell(widgetId("bar/block-clock"), IconClock, false, @[
       TextPart(text: timeStr, role: crText, bold: true)])
     blockInput(widgetId("bar/block-clock"), bkClock)
     node

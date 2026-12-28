@@ -40,9 +40,9 @@ widget BarApp(s: AppState) -> WidgetNode {.category = "bar", Region.}:
   currentUi().gui.paint(rect(0, 0, visible.w, barH),
                         PaintRect(fill: theme.background))
   # middle-click anywhere: back_and_forth (old bar.conf button2)
-  if input.pressedButton() == pbMiddle and not s.lastMiddle:
+  if input.pressedButton() == PointerButton.Middle and not s.lastMiddle:
     s.ipc.runCommand("workspace back_and_forth")
-  s.lastMiddle = input.pressedButton() == pbMiddle
+  s.lastMiddle = input.pressedButton() == PointerButton.Middle
 
   # width budget
   var cost = 12'f32

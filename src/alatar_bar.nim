@@ -336,10 +336,10 @@ when isMainModule:
   let cfg = parseCli(commandLineParams())
   var title = "alatar-bar"
   var size = vec2(1280, barRoot.barH)
-  var layer = LayerConfig(enabled: true, edge: edgeTop, level: layerTop,
+  var layer = LayerConfig(enabled: true, edge: Edge.Top, level: LayerLevel.Top,
                           thickness: barRoot.barH.int32, length: 0,
                           exclusive: barRoot.barH.int32,
-                          keyboard: keyboardNone,
+                          keyboard: KeyboardMode.None,
                           namespace: "alatar-bar", output: cfg.output,
                           transparent: true)
   case cfg.mode
@@ -370,12 +370,12 @@ when isMainModule:
       let outW = max(cfg.trayOutW, int32(menuView.menuW))
       marginEnd = clamp(cfg.menuInset, 0'i32,
                         max(0'i32, outW - int32(menuView.menuW)))
-    layer = LayerConfig(enabled: true, edge: edgeTop,
-                        level: layerOverlay, thickness: 60,
+    layer = LayerConfig(enabled: true, edge: Edge.Top,
+                        level: LayerLevel.Overlay, thickness: 60,
                         length: menuView.menuW.int32, exclusive: 0,
                         anchorEnd: true,
                         marginEnd: marginEnd,
-                        keyboard: keyboardExclusive,
+                        keyboard: KeyboardMode.Exclusive,
                         namespace: "alatar-bar-tray-menu",
                         output: cfg.output, transparent: false)
     size = vec2(menuView.menuW, 60)

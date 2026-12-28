@@ -46,11 +46,11 @@ proc dialogLayer*(title: string; width, height: int32;
     else: att.inset
   result.w = popupW.int32
   result.layer = LayerConfig(
-    enabled: true, edge: edgeTop, level: layerOverlay,
+    enabled: true, edge: Edge.Top, level: LayerLevel.Overlay,
     thickness: height, length: result.w, exclusive: 0,
     anchorEnd: true,
     marginEnd: int32(clamp(margin, 0, outW - popupW)),
-    output: att.output, keyboard: keyboardOnDemand,
+    output: att.output, keyboard: KeyboardMode.OnDemand,
     namespace: title, transparent: false)
   ## opaque: SDL GPU/Vulkan cannot claim transparent windows;
   ## the dialog root paints the full panel colour edge-to-edge.

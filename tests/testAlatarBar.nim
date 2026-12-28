@@ -67,7 +67,7 @@ command = "kitty"
     check cfg.items[0].attachCommand.contains("--attach")
     check buttons.glyphCodepoint(cfg.items[0].glyph) == 0xF013
     let (found, glyph) = buttons.faGlyphIcon(cfg.items[0].glyph)
-    check found and glyph == iconSettings
+    check found and glyph == IconSettings
     check cfg.rightWidth == 24
 
 suite "collectors parsers":
@@ -159,6 +159,13 @@ suite "settings state pure funcs":
     check tvOutputName(outs) == "HDMI-A-1"
     check primaryOutputName(outs) == "DP-1"
     check portraitOutputName(outs) == ""
+    let strandedOuts = @[DisplayOutput(name: "HDMI-A-2", active: true,
+      x: 0, y: 0, width: 1920, height: 1080, transform: "normal")]
+    check strandedPortraitOutputs(strandedOuts, @["HDMI-A-2"]) == @["HDMI-A-2"]
+    let portraitOuts = @[DisplayOutput(name: "HDMI-A-2", active: true,
+      x: -1080, y: -398, width: 1080, height: 1920, transform: "270")]
+    check strandedPortraitOutputs(portraitOuts, @["HDMI-A-2"]).len == 0
+    check strandedPortraitOutputs(outs, @["HDMI-A-2"]).len == 0
     check signalLabel(80) == "Excellent"
     check signalLabel(10) == "Weak"
 
@@ -265,7 +272,7 @@ suite "gpu paint":
       defer: h.artist.close()
       h.canvas = h.artist.createCanvas(1280, 720)
       let assets = currentSourcePath.parentDir / ".." /
-        ".." / "ellipse-alatar-bar-protocols" / "assets" / "fonts"
+        ".." / "ellipse" / "assets" / "fonts"
       h.ui.font = h.artist.loadWidgetFontData(
         readFile(assets / "inter" / "Inter-Regular.ttf"),
         [readFile(assets / "dejavu" / "DejaVuSans-Symbols.ttf")],

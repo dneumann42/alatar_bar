@@ -81,8 +81,8 @@ proc serviceRowNode(s: AppState; key, title, subtitle: string;
   kids.add mutedLabel(if enabled: subtitle else: "Loading…")
   kids.add spacer()
   kids.add iconAction(childId(key, "exp"),
-                      (if s.scr.panel == panel: iconChevronUp
-                       else: iconChevronDown), exp,
+                      (if s.scr.panel == panel: IconChevronUp
+                       else: IconChevronDown), exp,
                       selected = s.scr.panel == panel)
   if tog:
     onToggle(s.scr)
@@ -260,8 +260,8 @@ widget SettingsApp(s: AppState) -> WidgetNode {.category = "settings", Region.}:
       rowKids.add mutedLabel(if ready: scr.sinkSubtitle else: "Loading…")
       rowKids.add spacer()
       rowKids.add iconAction(widgetId("settings/sound.exp"),
-        (if scr.panel == panelOutput: iconChevronUp
-         else: iconChevronDown), exp,
+        (if scr.panel == panelOutput: IconChevronUp
+         else: IconChevronDown), exp,
         selected = scr.panel == panelOutput)
       sound.add Row(rowKids, gap = 8'px, align = AlignCenter)
       if tog: scr.toggleMute(); s.bumpSettings()
@@ -310,8 +310,8 @@ widget SettingsApp(s: AppState) -> WidgetNode {.category = "settings", Region.}:
       rowKids.add mutedLabel(if ready: scr.micSubtitle else: "Loading…")
       rowKids.add spacer()
       rowKids.add iconAction(widgetId("settings/mic.exp"),
-        (if scr.panel == panelInput: iconChevronUp
-         else: iconChevronDown), exp,
+        (if scr.panel == panelInput: IconChevronUp
+         else: IconChevronDown), exp,
         selected = scr.panel == panelInput)
       sound.add Row(rowKids, gap = 8'px, align = AlignCenter)
       if tog: scr.toggleMicMute(); s.bumpSettings()
@@ -362,8 +362,8 @@ widget SettingsApp(s: AppState) -> WidgetNode {.category = "settings", Region.}:
       rowKids.add mutedLabel(powerLabel(scr.powerMode))
       rowKids.add spacer()
       rowKids.add iconAction(widgetId("settings/power.exp"),
-        (if scr.panel == panelPower: iconChevronUp
-         else: iconChevronDown), exp, selected = scr.panel == panelPower)
+        (if scr.panel == panelPower: IconChevronUp
+         else: IconChevronDown), exp, selected = scr.panel == panelPower)
       system.add Row(rowKids, gap = 8'px, align = AlignCenter)
       if tog: scr.togglePower(); s.bumpSettings()
       if exp: scr.setPanel(panelPower); s.bumpSettings()
@@ -425,5 +425,5 @@ widget SettingsApp(s: AppState) -> WidgetNode {.category = "settings", Region.}:
     kids.add Section("System", system)
     rootNode = column(kids, gap = 14'px,
       padding = Insets(left: 14'px, top: 12'px, right: 14'px,
-                       bottom: 14'px), overflowY = OvAuto)
+                       bottom: 14'px), overflowY = OverflowMode.Auto)
   rootNode

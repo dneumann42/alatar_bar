@@ -131,28 +131,28 @@ func faGlyphIcon*(glyph: string): tuple[found: bool, icon: IconGlyph] =
   ## old statusbar palette, mapped to Lucide. found=false means
   ## the caller should render the raw glyph as text.
   case glyphCodepoint(glyph)
-  of 0xF013: (true, iconSettings)      ## gear -> settings/menu buttons
-  of 0xF080: (true, iconChartBar)      ## bar-chart -> processes
-  of 0xF120: (true, iconTerminal)
-  of 0xF187: (true, iconArchive)       ## pamac packages
-  of 0xF0E0: (true, iconMail)
-  of 0xF02D: (true, iconBook)
-  of 0xF26C: (true, iconTv)
-  of 0xF011: (true, iconPower)
-  of 0xF04B: (true, iconPlay)
-  of 0xF04C: (true, iconPause)
-  of 0xF04E: (true, iconSkipForward)
-  of 0xF048: (true, iconSkipBack)
-  of 0xF017: (true, iconClock)
-  of 0xF073: (true, iconCalendar)
-  of 0xF0C1: (true, iconCable)         ## link -> wired
-  of 0xF1EB: (true, iconWifi)
-  of 0xF127: (true, iconWifiOff)
-  of 0xF4BC: (true, iconCpu)
-  of 0xF2DB: (true, iconMemoryStick)
-  of 0xF2C9: (true, iconThermometer)
-  of 0xF06D: (true, iconGauge)         ## fire -> gpu temp/util
-  of 0xF026: (true, iconVolumeX)
-  of 0xF027: (true, iconVolume1)
-  of 0xF028: (true, iconVolume2)
+  of 0xF013: (true, IconSettings)      ## gear -> settings/menu buttons
+  of 0xF080: (true, IconChartBar)      ## bar-chart -> processes
+  of 0xF120: (true, IconTerminal)
+  of 0xF187: (true, IconArchive)       ## pamac packages
+  of 0xF0E0: (true, IconMail)
+  of 0xF02D: (true, IconBook)
+  of 0xF26C: (true, IconTv)
+  of 0xF011: (true, IconPower)
+  of 0xF04B: (true, IconPlay)
+  of 0xF04C: (true, IconPause)
+  of 0xF04E: (true, IconSkipForward)
+  of 0xF048: (true, IconSkipBack)
+  of 0xF017: (true, IconClock)
+  of 0xF073: (true, IconCalendar)
+  of 0xF0C1: (true, IconCable)         ## link -> wired
+  of 0xF1EB: (true, IconWifi)
+  of 0xF127: (true, IconWifiOff)
+  of 0xF4BC: (true, IconCpu)
+  of 0xF2DB: (true, IconMemoryStick)
+  of 0xF2C9: (true, IconThermometer)
+  of 0xF06D: (true, IconGauge)         ## fire -> gpu temp/util
+  of 0xF026: (true, IconVolumeX)
+  of 0xF027: (true, IconVolume1)
+  of 0xF028: (true, IconVolume2)
   else: (false, IconGlyph(0))
