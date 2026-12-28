@@ -127,7 +127,7 @@ proc swayExecScript*(name: string) {.raises: [ControlError].} =
 ## file (includes are not expanded), so scan the sway config directory for
 ## `output <name> ... transform <90|270>` instead: the vertical monitor is
 ## the one sway physically rotates. (swayConfigDir is defined above.)
-func isPortraitTransform(value: string): bool =
+func isPortraitTransform*(value: string): bool =
   value in ["90", "270", "flipped-90", "flipped-270"]
 
 func outputWordsInLine(line: string): seq[string] =

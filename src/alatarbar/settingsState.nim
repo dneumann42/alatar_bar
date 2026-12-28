@@ -118,6 +118,17 @@ func portraitOutputName*(outputs: seq[DisplayOutput]): string =
     if o.active and o.height > o.width: return o.name
   ""
 
+## Configured-portrait outputs currently landscape: the shape a
+## failed TV switch leaves the vertical monitor in. Enable/power
+## alone cannot rotate them back (the mode combo already reads
+## Dual), only re-applying displays.conf can.
+func strandedPortraitOutputs*(outputs: seq[DisplayOutput];
+    rotated: seq[string]): seq[string] =
+  for o in outputs:
+    if o.active and o.name in rotated and
+        not o.transform.isPortraitTransform():
+      result.add o.name
+
 ## Alatar places the main monitor at the origin for XWayland, so
 ## the output at 0,0 is primary-preferred over a larger side
 ## monitor (the 4K TV sits at negative X in the desk layout).

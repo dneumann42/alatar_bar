@@ -199,6 +199,15 @@ proc selectMonitorMode*(s: State; mode: MonitorMode) =
       if s.tvLayout:
         swayExecScript("monitor-mode.sh")
         discard s.waitDisplays(false)
+      if mode != mmSingle and
+          strandedPortraitOutputs(s.outputs, rotatedOutputNames()).len > 0:
+        ## Portrait monitor left landscape by a failed TV switch:
+        ## enabling outputs cannot rotate it back, and the combo
+        ## already reads Dual so re-picking it is a no-op. Reload
+        ## re-applies displays.conf (and restarts the bars, this
+        ## process included); fall through on the restored outputs.
+        discard runOk("swaymsg", @["reload"])
+        refreshDisplays(s)
       let main = s.mainOutput
       if main.name.len == 0 or s.monitorName.len == 0:
         raise newException(ControlError, "Monitor layout unavailable")
