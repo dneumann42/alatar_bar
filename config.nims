@@ -1,3 +1,6 @@
+# Pinned workspace deps: ellipse v0.2.0 (../ellipse), plugnim v0.2.0
+# (../plugnim), nifkit 415e5bd (../nifkit), niftree vendored in ellipse.
+# Bootstrap siblings: ../ellipse/tools/bootstrap-workspace.sh (DEPENDENCIES.md).
 # alatar-bar config: build against the sibling ellipse checkout
 # (Workspace2 layout). ELLIPSE_DIR overrides; default prefers the
 # alatar-bar-protocols worktree (carries the Wayland protocol ports

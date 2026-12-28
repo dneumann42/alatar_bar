@@ -10,6 +10,17 @@ bin           = @["alatar_bar"]
 
 # Dependencies
 requires "nim >= 2.4.4"
+# Pinned Ellipse workspace dependencies (see ../ellipse/DEPENDENCIES.md):
+#   ellipse v0.2.0  https://github.com/dneumann42/ellipse#v0.2.0
+#   plugnim v0.2.0  https://github.com/dneumann42/plugnim#v0.2.0
+# ellipse's own deps (sdl3, vmath, chroma, bumpy, kiwiberry,
+# nifkit 415e5bd fork, vendored niftree) resolve transitively through
+# ellipse. config.nims prefers sibling checkouts at these same pins.
+requires "https://github.com/dneumann42/ellipse#v0.2.0"
+requires "https://github.com/dneumann42/plugnim#v0.2.0"
+# System tray uses D-Bus NameOwnerChanged via tinydbus (tray/vendor adds
+# the validation layer beside it in config.nims).
+requires "tinydbus >= 0.5.2"
 # ellipse is wired in by config.nims from the sibling checkout
 # (../ellipse-alatar-bar-protocols preferred, else ../ellipse;
 # ELLIPSE_DIR overrides).
